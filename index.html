@@ -76,6 +76,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 // Par matière : ruban, fond du dessin, dessin (240 × 120).
 const INK = `fill="none" stroke="#3b3150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"`;
 const CARNET = `<path d="M76 24h82a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H76z" fill="#fff"/><path d="M76 24h14v76H76z" fill="#cdbbe6"/><path ${INK} d="M76 24h82a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H76zM90 24v76M104 46h44M104 60h44M104 74h26"/>`;
+const BULLE = t => `<path d="M50 20h98a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H86l-18 16V78H50a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10z" fill="#fff"/><path d="M168 52h26a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8v12l-14-12h-30a8 8 0 0 1-8-8v-2" fill="#cdbbe6"/><path ${INK} d="M50 20h98a10 10 0 0 1 10 10v38a10 10 0 0 1-10 10H86l-18 16V78H50a10 10 0 0 1-10-10V30a10 10 0 0 1 10-10zM168 52h26a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8v12l-14-12h-30a8 8 0 0 1-8-8v-2M156 82h30"/><text x="99" y="58" text-anchor="middle" font-family="Shantell Sans,cursive" font-weight="600" font-size="25" fill="#3b3150">${t}</text>`;
 const DECO = {
   "Maths": ["#a9c3e6", "#dfe9f6", `<path d="M44 26a9 9 0 0 1 18 0v46a17 17 0 1 1-18 0z" fill="#fff"/><path d="M50 50h6v26a10 10 0 1 1-6 0z" fill="#d9798f"/><path ${INK} d="M44 26a9 9 0 0 1 18 0v46a17 17 0 1 1-18 0zM70 34h7M70 48h7M70 62h7M98 74h118M209 67l8 7-8 7M116 67v14M157 67v14M198 67v14"/><circle cx="116" cy="74" r="6" fill="#d9798f"/><circle cx="198" cy="74" r="6" fill="#6f93c9"/><path ${INK} d="M118 56q39-32 78 0" stroke-dasharray="1 7"/><g fill="#3b3150" font-family="Shantell Sans,cursive" font-size="17" text-anchor="middle"><text x="113" y="102">−3</text><text x="157" y="102">0</text><text x="198" y="102">3</text></g>`],
   "Français": ["#eab7c3", "#f8e4e8", `<path d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4z" fill="#fff"/><path ${INK} d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4zM120 44v58M56 56q24-6 48 2M56 70q24-6 48 2M56 84q18-4 32 0"/><path d="M142 86q0-46 48-72q8 40-36 62z" fill="#d9798f"/><path ${INK} d="M142 86q0-46 48-72q8 40-36 62M136 94q14-34 42-62"/>`],
@@ -87,6 +88,10 @@ const DECO = {
   "Circuits": ["#a9d3c4", "#dff0ea", `<path d="M140 46h34l-17 26z" fill="#f0d48a"/><path ${INK} d="M68 56V24h89v22M157 72v28H68V74M50 56h36M58 74h20M140 46h34l-17 26zM140 72h34M184 50l12-10M196 40l-7 1M196 40l-1 7M188 64l12-10M200 54l-7 1M200 54l-1 7"/><path ${INK} d="M34 48h10M39 43v10M34 82h10"/>`],
   "Mosquée": ["#e8c99b", "#f7ecd9", `<path d="M78 98V66h88v32z" fill="#fff"/><path d="M86 66q0-34 36-44q36 10 36 44z" fill="#a9d3c4"/><path d="M180 98V38h18v60z" fill="#fff"/><path d="M180 38l9-20 9 20z" fill="#a9d3c4"/><path d="M111 98V84q0-8 11-13q11 5 11 13v14z" fill="#c99a62"/><path ${INK} d="M78 98V66h88v32M86 66q0-34 36-44q36 10 36 44M122 22v-8M180 98V38h18v60M180 38l9-20 9 20M176 50h26M111 98V84q0-8 11-13q11 5 11 13v14M90 80v8M154 80v8M44 98h170"/>`],
   "Savoirs": ["#b9b3e0", "#e9e6f6", `<circle cx="88" cy="64" r="36" fill="#f0d48a"/><circle cx="88" cy="64" r="24" fill="#fff"/><path ${INK} d="M52 64a36 36 0 1 0 72 0a36 36 0 1 0-72 0M64 64a24 24 0 1 0 48 0a24 24 0 1 0-48 0M88 28v-8M84 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0M70 80l36-32M88 34v5M88 89v5M58 64h5M113 64h5"/><path d="M142 50q16-7 28 2q12-9 28-2v44q-16-5-28 3q-12-8-28-3z" fill="#fff"/><path ${INK} d="M142 50q16-7 28 2q12-9 28-2v44q-16-5-28 3q-12-8-28-3zM170 52v45M150 62q6-2 12 1M150 73q6-2 12 1M178 63q6-3 12-1M178 74q6-3 12-1M166 26l4-9 4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6z"/>`],
+  "Anglais 1": ["#c9b6e4", "#efe8f8", BULLE("Hello!")],
+  "Anglais 2": ["#c9b6e4", "#efe8f8", BULLE("-ing")],
+  "Anglais 3": ["#c9b6e4", "#efe8f8", BULLE("-ed")],
+  "Anglais 4": ["#c9b6e4", "#efe8f8", BULLE("Why?")],
 };
 const deco = m => DECO[m] || ["#c9b6e4", "#ebe3f6", CARNET];
 const MATS = ["Maths", "Français", "Histoire", "Géographie", "Anglais", "Physique-chimie", "SVT", "Technologie", "Arts plastiques", "Musique", "EPS", "Autre"];
@@ -138,9 +143,10 @@ function hwList(parent) {
   : `<button data-a="done" data-i="${i}" aria-pressed="${!!h.done}" ${h.ok ? "disabled" : ""}>${h.done ? "Fait" : "J'ai fini"}</button>`}</li>`).join("")}</ul>`;
 }
 function accueil() {
-  const ls = LECONS, d = S.draft;
+  const mats = [...new Set(LECONS.map(l => l.mat))], f = mats.includes(S.mat) ? S.mat : "", ls = LECONS.filter(l => !f || l.mat === f), d = S.draft;
   top_(`<section class="band sun"><div class="row between"><h1>Mes leçons</h1><b>Classe de 5e</b></div>
   ${S.run ? `<p class="row" style="margin-top:14px"><button class="go" data-a="resume">Reprendre « ${esc(lecon(S.run.ch)?.titre || "")} »</button></p>` : ""}
+  <div class="row" role="group" aria-label="Matière" style="margin-top:20px">${["", ...mats].map(m => `<button data-a="mat" data-v="${esc(m)}" aria-pressed="${m === f}">${esc(m || "Toutes")}</button>`).join("")}</div>
   <div id="shelf">${ls.map(l => { const e = etat(l.id); return `<button class="book" style="--w:${deco(l.dessin || l.mat)[0]};--p:${deco(l.dessin || l.mat)[1]}" data-a="lesson" data-v="${l.id}"><svg viewBox="0 0 240 120" aria-hidden="true">${deco(l.dessin || l.mat)[2]}</svg><span class="tag">${esc(l.mat)}<b>${esc(l.titre)}</b></span><span class="st">${e.t}<small>${e.d}</small></span></button>`; }).join("")}</div></section>
   <section class="band"><h2>Mes devoirs</h2>${hwList(false)}
   <form id="addhw" class="form"><label>Matière<select id="hm">${MATS.map(m => `<option ${d.hm === m ? "selected" : ""}>${m}</option>`).join("")}</select></label><label style="grid-column:span 1">À faire<input id="ht" required maxlength="160" placeholder="Exercice 4 page 52" value="${esc(d.ht || "")}"></label><label>Pour le<input id="hd" type="date" required value="${esc(d.hd || iso(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 1)))}"></label><button class="go">Ajouter</button></form>
@@ -204,7 +210,7 @@ function bilan() {
   return o.join("\n");
 }
 const A = {
-  home() { open = false; accueil(); }, lesson(b) { fiche(b.dataset.v); }, start(b) { start(b.dataset.v); }, resume: seance,
+  home() { open = false; accueil(); }, mat(b) { S.mat = b.dataset.v; save(); const y = scrollY; accueil(); scrollTo(0, y); }, lesson(b) { fiche(b.dataset.v); }, start(b) { start(b.dataset.v); }, resume: seance,
   pick(b) { const r = S.run; answer(r.q[r.order[r.at]].c[+b.dataset.i]); }, next() { S.run.at++; S.run.ans = null; save(); seance(); }, finish,
   done(b) { const h = S.hw[+b.dataset.i]; h.done = h.done ? null : Date.now(); save(); const y = scrollY; accueil(); scrollTo(0, y); },
   ok(b) { const h = S.hw[+b.dataset.i]; h.ok = h.ok ? null : Date.now(); keep(); }, redo(b) { const h = S.hw[+b.dataset.i]; h.ok = h.done = null; keep(); }, del(b) { S.hw.splice(+b.dataset.i, 1); keep(); },
