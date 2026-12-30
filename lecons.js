@@ -7,6 +7,61 @@ const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const signe = n => n < 0 ? `(−${-n})` : `${n}`;
 const LECONS = [
   {
+    id: "5-hist-islam-1", niv: "5e", mat: "Histoire", dessin: "Mosquée", titre: "La naissance de l'islam",
+    retenir: [
+      "L'islam apparaît en Arabie, au début du VIIe siècle. C'est une religion monothéiste : les musulmans croient en un seul Dieu, Allah.",
+      "612, la Révélation : selon la tradition musulmane, Mahomet, un marchand de La Mecque, reçoit la parole de Dieu. Il est le Prophète de l'islam.",
+      "622, l'Hégire : Mahomet quitte La Mecque pour Médine. C'est le début du calendrier musulman.",
+      "632 : mort de Mahomet et début des conquêtes. Le Coran est le livre sacré des musulmans.",
+      "Les 5 piliers : la profession de foi (dire que l'on croit en un seul Dieu et que Mahomet est son prophète), la prière (5 fois par jour, vers La Mecque), l'aumône (donner aux pauvres), le jeûne du ramadan (ne pas manger ni boire du lever au coucher du soleil), le pèlerinage à La Mecque (une fois dans sa vie, si on le peut).",
+      "Dans la mosquée : le mihrab est la niche qui indique la direction de La Mecque, le minbar est la chaire d'où l'imam parle, le minaret est la tour d'où l'on appelle à la prière.",
+    ],
+    qcm: [
+      ["Où et quand apparaît l'islam ?", "En Arabie, au VIIe siècle", ["En Égypte, au Ier siècle", "En Espagne, au VIIIe siècle", "En Perse, au XIe siècle"], "À La Mecque puis à Médine, deux villes d'Arabie."],
+      ["Qu'est-ce que l'Hégire ?", "Le départ de Mahomet de La Mecque vers Médine", ["La mort de Mahomet", "Le livre sacré des musulmans", "La prise de Jérusalem"], "Elle a lieu en 622 et marque le début du calendrier musulman."],
+      ["Laquelle de ces listes contient seulement des piliers de l'islam ?", "La prière, l'aumône, le jeûne du ramadan", ["La prière, le baptême, l'aumône", "Le pèlerinage, la croisade, la prière", "Le minaret, le minbar, le mihrab"], "Les deux autres piliers sont la profession de foi et le pèlerinage à La Mecque."],
+      ["À quoi sert le mihrab ?", "À indiquer la direction de La Mecque", ["À appeler à la prière", "À prononcer le sermon", "À ranger les livres"], "C'est une niche dans le mur. L'appel se fait depuis le minaret, le sermon depuis le minbar."],
+      ["Qu'est-ce que l'aumône ?", "Donner une partie de ses biens aux pauvres", ["Ne pas manger pendant la journée", "Voyager jusqu'à La Mecque", "Prier cinq fois par jour"], "C'est l'un des cinq piliers."],
+      ["Quel est le rôle de Mahomet pour les musulmans ?", "C'est le Prophète qui transmet la parole de Dieu", ["C'est un dieu", "C'est le premier vizir", "C'est l'architecte de La Mecque"], "L'islam a un seul Dieu. Mahomet est son prophète, c'est-à-dire son messager."],
+    ],
+    exos: [
+      ["En quelle année a lieu l'Hégire ?", ["622", "en 622"], "622 : départ vers Médine."],
+      ["En quelle année Mahomet meurt-il ?", ["632", "en 632"], "632 : c'est aussi le début des conquêtes."],
+      ["Comment s'appelle le livre sacré des musulmans ?", ["Coran", "le Coran"], "Le Coran."],
+      ["Comment s'appelle la tour d'une mosquée ?", ["minaret", "le minaret"], "Le minaret, d'où l'on appelle à la prière."],
+    ],
+    ouvert: "Nomme les 5 piliers de l'islam et explique chacun en une phrase.",
+    attendu: "Profession de foi, prière 5 fois par jour, aumône aux pauvres, jeûne pendant le ramadan, pèlerinage à La Mecque au moins une fois si on le peut.",
+  },
+  {
+    id: "5-hist-islam-2", niv: "5e", mat: "Histoire", dessin: "Savoirs", titre: "Le monde musulman : pouvoir, savoirs et guerres",
+    retenir: [
+      "Le calife est le successeur de Mahomet : il a le pouvoir politique et religieux. Le vizir est son principal ministre.",
+      "Deux grandes dynasties : les Omeyyades (661 à 750, capitale Damas), puis les Abbassides (à partir de 750, capitale Bagdad).",
+      "De 632 au milieu du VIIIe siècle, les musulmans conquièrent un immense territoire : Syrie, Égypte, Perse, Afrique du Nord, puis l'Espagne à partir de 711.",
+      "C'est une civilisation brillante : grandes villes (Bagdad, Cordoue), commerce, mathématiques, médecine, astronomie.",
+      "Djihad veut dire « effort » en arabe. Le mot désigne aussi la guerre menée au nom de l'islam, ou guerre sainte.",
+      "Croisade : expédition militaire des chrétiens d'Occident pour prendre Jérusalem, ville sainte. La première dure de 1096 à 1099 et finit par le siège et la prise de Jérusalem.",
+      "Reconquête : guerres des royaumes chrétiens pour reprendre l'Espagne aux musulmans. Elle s'achève en 1492.",
+    ],
+    qcm: [
+      ["Qui est le calife ?", "Le successeur de Mahomet, chef politique et religieux", ["Le ministre du vizir", "Le chef des croisés", "La personne qui appelle à la prière"], "Le vizir, lui, est le ministre qui aide le calife à gouverner."],
+      ["Quelle dynastie gouverne depuis Bagdad ?", "Les Abbassides", ["Les Omeyyades", "Les Carolingiens", "Les Mérovingiens"], "Les Omeyyades avaient leur capitale à Damas."],
+      ["Quels territoires les musulmans ont-ils conquis entre 632 et 750 ?", "La Syrie, l'Égypte et l'Espagne", ["L'Angleterre, la Norvège et la Pologne", "La Grèce, l'Italie et l'Allemagne", "La Chine, le Japon et l'Inde du Sud"], "Leur empire va de l'Espagne jusqu'à l'Asie centrale."],
+      ["Quel est le but de la première croisade ?", "Prendre Jérusalem", ["Conquérir Bagdad", "Reprendre l'Espagne", "Fonder La Mecque"], "Jérusalem est une ville sainte pour les chrétiens, les juifs et les musulmans."],
+      ["Qu'est-ce que la Reconquête ?", "La reprise de l'Espagne par les royaumes chrétiens", ["La prise de Jérusalem par les croisés", "Le retour de Mahomet à La Mecque", "La conquête de la Perse"], "Elle dure plusieurs siècles et s'achève en 1492 avec la prise de Grenade."],
+      ["Pourquoi parle-t-on d'une civilisation brillante ?", "Pour ses villes, son commerce et ses sciences", ["Parce que ses armées n'ont jamais perdu", "Parce que tout le monde parlait latin", "Parce qu'elle a inventé l'imprimerie"], "Par exemple, le mot « algèbre » vient de l'arabe."],
+    ],
+    exos: [
+      ["En quelle année commence la première croisade ?", ["1096", "en 1096"], "Elle dure de 1096 à 1099."],
+      ["En quelle année les croisés prennent-ils Jérusalem ?", ["1099", "en 1099"], "Après un siège, en 1099."],
+      ["Comment s'appelle le principal ministre du calife ?", ["vizir", "le vizir"], "Le vizir."],
+      ["Quelle ville est la capitale des Abbassides ?", ["Bagdad"], "Bagdad, dans l'Irak actuel."],
+    ],
+    ouvert: "Croisade et Reconquête : explique la différence. Où ? Quand ? Pourquoi ?",
+    attendu: "Croisade : vers Jérusalem, à partir de 1096, pour prendre une ville sainte. Reconquête : en Espagne, jusqu'en 1492, pour reprendre des terres conquises par les musulmans à partir de 711.",
+  },
+  {
     id: "5-pc-circuits", niv: "5e", mat: "Physique-chimie", dessin: "Circuits", titre: "Les circuits en boucle simple",
     schema: ["circuit", { c: "DEL", fleche: true }],
     retenir: [
