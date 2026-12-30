@@ -84,6 +84,7 @@ const DECO = {
   "Physique-chimie": ["#a9d3c4", "#dff0ea", `<path d="M84 46h72l-7 56H91z" fill="#bfe0ee"/><path d="M98 36l21-5 5 21-21 5z" fill="#fff"/><path d="M126 50l19 5-5 20-20-5z" fill="#fff"/><path ${INK} d="M80 22l10 80h60l10-80M84 46h12M126 46h30M98 36l21-5 5 21-21 5zM126 50l19 5-5 20-20-5zM186 40q-8 8 0 16t0 16M204 40q-8 8 0 16t0 16"/><path d="M48 52q12 16 0 24q-12-8 0-24z" fill="#7fb6cf"/><path ${INK} d="M48 52q14 18 0 26q-14-8 0-26z"/>`],
   "SVT": ["#b9d3a5", "#e7f0df", `<path d="M112 46q-40-6-46 34q-4 26 22 22q24-4 24-24z" fill="#eaa9b6"/><path d="M128 46q40-6 46 34q4 26-22 22q-24-4-24-24z" fill="#eaa9b6"/><path ${INK} d="M112 46q-40-6-46 34q-4 26 22 22q24-4 24-24zM128 46q40-6 46 34q4 26-22 22q-24-4-24-24zM120 12v42M120 54q-4 14-26 18M120 54q4 14 26 18M94 72l-10 12M94 72l2 14M146 72l10 12M146 72l-2 14"/><path ${INK} d="M196 30q10-8 20 0t18 0M200 44q8-6 16 0t14 0"/>`],
   "Technologie": ["#b7bfd6", "#e6e9f3", `<path d="M42 26h84v56H42z" fill="#fff"/><path d="M52 36h26v18H52z" fill="#a9c3e6"/><path d="M84 36h32v18H84z" fill="#eab7c3"/><path d="M52 60h44v12H52z" fill="#e8c99b"/><path ${INK} d="M42 26h84v56H42zM30 96h108M84 82v14"/><path d="M160 50h34a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5h-34z" fill="#cdbbe6"/><path ${INK} d="M160 40l8-10h26a5 5 0 0 1 5 5v54a5 5 0 0 1-5 5h-29a5 5 0 0 1-5-5zM172 32v12M180 32v12M188 32v12M170 62h20M170 74h20"/>`],
+  "Bureau": ["#b7bfd6", "#e6e9f3", `<path d="M40 18h116v66H40z" fill="#a9c3e6"/><path d="M40 74h116v10H40z" fill="#5d5478"/><path d="M52 30h9l3 3h10v13H52zM84 30h9l3 3h10v13H84z" fill="#f0d48a"/><path d="M118 28h12l5 5v14h-17z" fill="#fff"/><path ${INK} d="M40 18h116v66H40zM40 74h116M98 84v14M74 98h48M52 30h9l3 3h10v13H52zM84 30h9l3 3h10v13H84zM118 28h12l5 5v14h-17zM46 79h6M58 79h6"/><path d="M178 66a14 14 0 0 1 28 0v16a14 14 0 0 1-28 0z" fill="#fff"/><path d="M178 72v-6a14 14 0 0 1 14-14v20z" fill="#eab7c3"/><path ${INK} d="M178 66a14 14 0 0 1 28 0v16a14 14 0 0 1-28 0zM178 72h28M192 52v20M192 52q0-16 12-18"/>`],
   "Scratch": ["#a9c3e6", "#dfe9f6", `<path d="M56 18h84a5 5 0 0 1 5 5v15H56z" fill="#f0d48a"/><path d="M56 42h108v18H72v30h92v14H56z" fill="#e8b37a"/><path d="M76 64h88v22H76z" fill="#8fb4e6"/><path ${INK} d="M56 18h84a5 5 0 0 1 5 5v15H56zM56 42h108v18H72v30h92v14H56zM88 75h30M68 51h34M68 28h24"/><path ${INK} d="M182 46h30v30h-30z" stroke-dasharray="1 7"/><circle cx="212" cy="76" r="5" fill="#d9798f"/>`],
   "Circuits": ["#a9d3c4", "#dff0ea", `<path d="M140 46h34l-17 26z" fill="#f0d48a"/><path ${INK} d="M68 56V24h89v22M157 72v28H68V74M50 56h36M58 74h20M140 46h34l-17 26zM140 72h34M184 50l12-10M196 40l-7 1M196 40l-1 7M188 64l12-10M200 54l-7 1M200 54l-1 7"/><path ${INK} d="M34 48h10M39 43v10M34 82h10"/>`],
   "Mosquée": ["#e8c99b", "#f7ecd9", `<path d="M78 98V66h88v32z" fill="#fff"/><path d="M86 66q0-34 36-44q36 10 36 44z" fill="#a9d3c4"/><path d="M180 98V38h18v60z" fill="#fff"/><path d="M180 38l9-20 9 20z" fill="#a9d3c4"/><path d="M111 98V84q0-8 11-13q11 5 11 13v14z" fill="#c99a62"/><path ${INK} d="M78 98V66h88v32M86 66q0-34 36-44q36 10 36 44M122 22v-8M180 98V38h18v60M180 38l9-20 9 20M176 50h26M111 98V84q0-8 11-13q11 5 11 13v14M90 80v8M154 80v8M44 98h170"/>`],
@@ -108,7 +109,13 @@ const dayGap = (a, b) => Math.round((midnight(b) - midnight(a)) / DAY);
 const jour = t => new Date(t).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
 // Dessins dans les leçons et les questions : ["circuit", options] ou ["scratch", [[retrait, type, texte], …]].
+const BOUTON = {
+  demarrer: `<path d="M20 24l17-3v18H20zM40 20.500l20-3.500v22H40zM20 42h17v18l-17-3zM40 42h20v22l-20-3.500z" fill="#fff"/>`,
+  marche: `<path d="M29 27a18 18 0 1 0 22 0M40 18v20" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  utilisateur: `<circle cx="40" cy="40" r="24" fill="#8b8699"/><circle cx="40" cy="34" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M27 54q3-10 13-10t13 10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+};
 function dessin([type, o]) {
+  if (type === "bouton") return `<svg class="cir" style="width:96px" viewBox="0 0 80 80" role="img" aria-label="Icône d'un bouton du menu de Windows"><path d="M0 0h80v80H0z" fill="#3a3743"/>${BOUTON[o]}</svg>`;
   if (type === "scratch") return `<div class="scr">${o.map(([d, k, t]) => `<div class="${k}" style="margin-left:${d * 22}px">${esc(t)}</div>`).join("")}</div>`;
   const [h, b] = o.pinv ? ["−", "+"] : ["+", "−"], L = o.pinv ? 74 : 62, C = o.pinv ? 62 : 74;
   const del = `<g transform="translate(236 75)${o.cinv ? " rotate(180)" : ""}"><path d="M-14-13h28L0 13z"/><path d="M-14 13h28"/></g><path d="M258 70l13-9m-8 0h8v7M258 86l13-9m-8 0h8v7"/>`;
@@ -159,7 +166,7 @@ function fiche(id) {
 }
 function start(id) {
   const l = lecon(id), ex = typeof l.exos === "function" ? l.exos() : l.exos;
-  const q = [...mix(l.qcm).map(([q, a, f, e, i]) => ({ q, a: [a], c: mix([a, ...f]), e, i })), ...mix(ex).map(([q, a, e, i]) => ({ q, a: [].concat(a), e, i }))];
+  const q = [...mix(l.qcm).slice(0, 6).map(([q, a, f, e, i]) => ({ q, a: [a], c: mix([a, ...f]), e, i })), ...mix(ex).map(([q, a, e, i]) => ({ q, a: [].concat(a), e, i }))];
   S.run = { ch: id, q, order: q.map((_, i) => i), at: 0, first: {}, sec: 0, last: Date.now(), ans: null, txt: "" };
   save(); seance();
 }

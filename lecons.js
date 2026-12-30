@@ -1,9 +1,11 @@
 // Une leçon = un objet. Champs :
 // id (ne jamais changer), niv, mat, titre, retenir[], qcm[[question, bonne, fausses[], explication]],
 // exos[[consigne, réponse ou [réponses acceptées], explication]] ou exos(): même format, tiré au hasard,
+// Une séance tire 6 questions au hasard dans qcm, et exos doit donner 4 questions (tirer(liste, 4) si elle est plus longue).
 // facultatif : schema et dernier élément d'une question = dessin (voir dessin() dans index.html), liens[[nom, adresse]], dessin: clé de l'image de la carte,
 // strict: true si les accents comptent, ouvert: question à expliquer avec ses mots, attendu: ce qu'on doit y trouver.
 const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const tirer = (a, n) => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).slice(0, n).map(x => x[1]);
 const signe = n => n < 0 ? `(−${-n})` : `${n}`;
 const LECONS = [
   {
@@ -115,6 +117,44 @@ const LECONS = [
     ],
     ouvert: "Raconte le voyage du dioxygène, de l'air jusqu'à un muscle.",
     attendu: "Nez ou bouche, trachée, bronches, bronchioles, alvéoles, passage dans le sang, puis transport par le sang jusqu'au muscle.",
+  },
+  {
+    id: "5-techno-bases", niv: "5e", mat: "Technologie", dessin: "Bureau", titre: "Les bases de l'informatique",
+    retenir: [
+      "Fichier (ou document) : document numérique qui porte un nom, enregistré dans un dossier. On l'ouvre avec un logiciel.",
+      "Dossier (ou répertoire) : emplacement où l'on range des fichiers, des logiciels et d'autres dossiers.",
+      "Logiciel (ou programme) : il fait fonctionner l'ordinateur ou réalise une tâche précise. Il est immatériel.",
+      "Le bureau est l'écran qui apparaît après le démarrage. On y voit des icônes : Ce PC, la corbeille, des dossiers, des fichiers, des logiciels. La barre des tâches montre les programmes ouverts et le bouton Démarrer.",
+      "Souris : double-cliquer = 2 clics rapides à gauche. Clic droit = 1 clic à droite. Sélectionner = garder le clic gauche en déplaçant le curseur. Faire défiler = tourner la molette.",
+      "Ouvrir : double-cliquer sur l'icône, ou clic droit puis Ouvrir.",
+      "Créer un dossier : clic droit, Nouveau, Dossier, puis on lui donne un nom.",
+      "Fermer sa session : Démarrer, Utilisateur, Se déconnecter. Arrêter le poste : Démarrer, Marche/arrêt, Arrêter.",
+      "« Ce PC » montre les lecteurs, où l'on enregistre : C: est le disque dur, D: et E: les lecteurs amovibles (CD, clé USB), H:, I:, K: et L: ceux du réseau du collège. I: est commun à tous, K: (Home) est personnel.",
+    ],
+    qcm: [
+      ["Comment s'appelle ce bouton, en bas à gauche de l'écran ?", "Démarrer", ["Marche/arrêt", "Utilisateur", "Documents"], "Le bouton Démarrer ouvre le menu de Windows.", ["bouton", "demarrer"]],
+      ["Comment s'appelle ce bouton ?", "Marche/arrêt", ["Démarrer", "Utilisateur", "Documents"], "Il sert à arrêter, redémarrer ou mettre en veille l'ordinateur.", ["bouton", "marche"]],
+      ["Sur quel bouton clique-t-on pour se déconnecter ?", "Utilisateur", ["Documents", "Marche/arrêt", "Corbeille"], "Démarrer, puis Utilisateur, puis Se déconnecter.", ["bouton", "utilisateur"]],
+      ["Qu'est-ce qu'un fichier ?", "Un document numérique qui porte un nom", ["Un emplacement où l'on range des dossiers", "Un programme qui réalise une tâche", "Un appareil branché à l'ordinateur"], "On l'enregistre dans un dossier et on l'ouvre avec un logiciel."],
+      ["Quel est l'autre nom d'un dossier ?", "Un répertoire", ["Un programme", "Un document", "Un navigateur"], "Dossier = répertoire, logiciel = programme, fichier = document."],
+      ["Que trouve-t-on dans la barre des tâches ?", "Les programmes ouverts et le bouton Démarrer", ["Les documents que l'on ne veut plus", "Tous les lecteurs du collège", "Seulement l'adresse des sites"], "Elle se trouve en bas de l'écran."],
+      ["Quel est le lecteur C: ?", "Le disque dur de l'ordinateur", ["Une clé USB", "Le lecteur commun du collège", "La corbeille"], "C: est dans l'ordinateur. Les clés USB sont des lecteurs amovibles."],
+      ["Dans quel ordre crée-t-on un dossier ?", "Clic droit, Nouveau, Dossier, nommer", ["Nommer, clic droit, Dossier, Nouveau", "Double-clic, Dossier, Démarrer, nommer", "Démarrer, Marche/arrêt, Nouveau, Dossier"], "On finit toujours par lui donner un nom clair."],
+      ["Comment arrête-t-on complètement l'ordinateur ?", "Démarrer, Marche/arrêt, Arrêter", ["Démarrer, Utilisateur, Se déconnecter", "Démarrer, Documents, Arrêter", "Double-cliquer sur Ce PC"], "Se déconnecter ferme seulement la session : l'ordinateur reste allumé."],
+      ["Dans un navigateur, où écrit-on google.fr ?", "Dans la barre d'adresse, en haut", ["Dans la barre des tâches", "Dans la corbeille", "Dans le lecteur C:"], "La barre d'adresse sert à écrire l'adresse d'un site. La zone de recherche sert aux mots-clés."],
+    ],
+    exos: () => tirer([
+      ["Complète : pour ouvrir un dossier, il faut …-cliquer sur son icône.", ["double", "double cliquer", "double-cliquer", "double clic", "double-clic"], "Deux clics rapides avec le bouton gauche."],
+      ["Quelle partie de la souris tourne-t-on pour faire défiler une page ?", ["molette", "la molette", "mollette", "la mollette", "roulette", "la roulette"], "La molette, entre les deux boutons."],
+      ["Quel est l'autre nom d'un logiciel ?", ["programme", "un programme"], "Logiciel = programme."],
+      ["Comment s'appelle l'écran qui apparaît après le démarrage ?", ["bureau", "le bureau"], "C'est le bureau, avec ses icônes."],
+      ["Où jette-t-on les documents que l'on ne veut plus ?", ["corbeille", "la corbeille", "dans la corbeille"], "Dans la corbeille."],
+      ["Quelle lettre désigne le disque dur de l'ordinateur ?", ["C", "C:", "(C:)", "le C", "lecteur C"], "Le lecteur C:."],
+      ["Comment s'appellent les petites images du bureau sur lesquelles on clique ?", ["icônes", "les icônes", "des icônes", "icône", "une icône"], "Ce sont des icônes."],
+      ["Quelle lettre désigne ton lecteur personnel (Home) au collège ?", ["K", "K:", "(K:)", "le K", "lecteur K"], "K: est personnel, I: est commun à tout le collège."],
+    ], 4),
+    ouvert: "Explique la différence entre un fichier, un dossier et un logiciel. Donne un exemple pour chacun.",
+    attendu: "Fichier : un document, comme une rédaction ou une photo. Dossier : un rangement, comme « Technologie 5e ». Logiciel : un programme, comme Firefox ou Writer.",
   },
   {
     id: "5-techno-stockage", niv: "5e", mat: "Technologie", titre: "Optimiser l'espace de stockage",
