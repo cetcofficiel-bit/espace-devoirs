@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Espace devoirs</title>
+<meta name="claude:search" content="Espace de révision et de devoirs pour la classe de 5e. L'élève choisit un cahier, relit la leçon, répond à un QCM et à des exercices, puis explique avec ses mots. Une liste suit les devoirs à faire, et un espace parent montre les résultats. Style carnet aux tons doux, avec ruban adhésif et petits dessins par matière.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<meta name="theme-color" content="#e8e1f1">
+<style>
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(polices/nunito-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:700;font-display:swap;src:url(polices/nunito-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Shantell Sans";font-weight:600;font-display:swap;src:url(polices/shantell-sans-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#211c2b);--ink:light-dark(#3b3150,#f1ebf7);--soft:light-dark(#695e7e,#bdb2cd);--sun:light-dark(#e8e1f1,#2b2438);--line:light-dark(#dcd3e8,#4a4060);--act:light-dark(#5d4a82,#cdb9ee);--onact:light-dark(#fff,#2a2140);--red:light-dark(#a83e62,#f2a0b8);--ok:light-dark(#3d6b4f,#a5d6b4);--sheet:light-dark(#fff,#352d45);--d:light-dark(#3b3150,#2a2140)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,"Trebuchet MS",sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,46px) max(16px,calc((100vw - 1160px)/2))}
+.sun{background:var(--sun)}
+h1,h2,.note,.book b{font-family:"Shantell Sans","Comic Sans MS",cursive}
+h1{font-size:clamp(32px,5vw,46px);font-weight:600;line-height:1.1;margin:0}
+h2{font-size:27px;font-weight:600;line-height:1.2;margin:0 0 14px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:66ch}
+button,input,select,textarea{font:inherit;font-size:17px;color:inherit}
+button,.btn{min-height:46px;padding:8px 20px;border:1.5px solid var(--act);border-radius:23px;background:transparent;cursor:pointer;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.go{background:var(--act);color:var(--onact);font-weight:700}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{min-height:46px;width:100%;padding:8px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--sheet);font-weight:400}
+label{display:block;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.between{justify-content:space-between}
+.soft{color:var(--soft)}.red{color:var(--red)}.good{color:var(--ok)}
+[aria-pressed=true]{background:var(--act);color:var(--onact);font-weight:700}
+#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px;margin-top:34px}
+.sun:only-child{min-height:100vh}
+.book,.sheet{position:relative;background:var(--sheet);border:0;border-radius:6px;box-shadow:0 1px 2px #3b315022,0 8px 20px #3b315018}
+.book{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;padding:12px 12px 16px;min-height:310px}
+.book::before,.sheet::before{content:"";position:absolute;top:-11px;left:50%;width:92px;height:24px;margin-left:-46px;rotate:-3deg;background:repeating-linear-gradient(90deg,#fff6 0 5px,transparent 5px 12px),var(--w,#c9b6e4);opacity:.9}
+.book:nth-child(even)::before{rotate:2deg;margin-left:-70px}
+.book svg{display:block;width:100%;height:auto;background:var(--p);border-radius:4px;margin-bottom:12px}
+.book .tag{display:block;color:var(--soft);padding:0 4px}
+.book b{display:block;font-size:20px;font-weight:600;line-height:1.25;color:var(--ink)}
+.book .st{margin-top:auto;padding:14px 4px 0;font-weight:700}
+.book small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+@media(max-width:980px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#shelf{grid-template-columns:minmax(0,1fr)}}
+.sheet{padding:clamp(26px,3.5vw,40px) clamp(18px,3.5vw,40px);max-width:780px;margin:12px auto 0}
+.lesson li{padding:9px 0}.lesson li::marker{color:var(--red)}.lesson{padding-left:22px;margin:0 0 20px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:14px 0 26px}.bar i{display:block;height:100%;border-radius:5px;background:var(--act)}
+.q{font-size:22px;line-height:1.35;font-weight:700;margin-bottom:18px}
+.ch{display:grid;gap:10px;margin-bottom:16px}.ch button{justify-content:flex-start;text-align:left;border-color:var(--line);border-radius:14px;min-height:54px}
+.ch .y{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1}.ch .n{border-color:var(--red);color:var(--red);opacity:1}
+.note{font-size:clamp(48px,9vw,76px);font-weight:600;line-height:1.2;color:var(--red)}
+#hw{list-style:none;margin:0;padding:0}#hw li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+#hw li div{flex:1 1 220px;overflow-wrap:anywhere}#hw button{min-width:120px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;margin:18px 0}
+.rep{border-bottom:1px solid var(--line);padding:16px 0}.rep q{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+#say:empty{display:none}#say{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:var(--act);color:var(--onact);padding:12px 20px;border-radius:23px;z-index:5}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="say" role="status"></div>
+<script src="lecons.js"></script>
+<script>
+{
+const KEY = "espace-devoirs-v1", DAY = 864e5, SEUIL = 0.8;
+const app = document.getElementById("app"), say = document.getElementById("say");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Par matière : ruban, fond du dessin, dessin (240 × 120).
+const INK = `fill="none" stroke="#3b3150" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"`;
+const CARNET = `<path d="M76 24h82a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H76z" fill="#fff"/><path d="M76 24h14v76H76z" fill="#cdbbe6"/><path ${INK} d="M76 24h82a6 6 0 0 1 6 6v64a6 6 0 0 1-6 6H76zM90 24v76M104 46h44M104 60h44M104 74h26"/>`;
+const DECO = {
+  "Maths": ["#a9c3e6", "#dfe9f6", `<path d="M44 26a9 9 0 0 1 18 0v46a17 17 0 1 1-18 0z" fill="#fff"/><path d="M50 50h6v26a10 10 0 1 1-6 0z" fill="#d9798f"/><path ${INK} d="M44 26a9 9 0 0 1 18 0v46a17 17 0 1 1-18 0zM70 34h7M70 48h7M70 62h7M98 74h118M209 67l8 7-8 7M116 67v14M157 67v14M198 67v14"/><circle cx="116" cy="74" r="6" fill="#d9798f"/><circle cx="198" cy="74" r="6" fill="#6f93c9"/><path ${INK} d="M118 56q39-32 78 0" stroke-dasharray="1 7"/><g fill="#3b3150" font-family="Shantell Sans,cursive" font-size="17" text-anchor="middle"><text x="113" y="102">−3</text><text x="157" y="102">0</text><text x="198" y="102">3</text></g>`],
+  "Français": ["#eab7c3", "#f8e4e8", `<path d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4z" fill="#fff"/><path ${INK} d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4zM120 44v58M56 56q24-6 48 2M56 70q24-6 48 2M56 84q18-4 32 0"/><path d="M142 86q0-46 48-72q8 40-36 62z" fill="#d9798f"/><path ${INK} d="M142 86q0-46 48-72q8 40-36 62M136 94q14-34 42-62"/>`],
+  "Histoire": ["#e8c99b", "#f7ecd9", `<path d="M62 98V52h22v14h16V34h40v32h16V52h22v46z" fill="#fff"/><path d="M110 98V80a10 10 0 0 1 20 0v18z" fill="#c99a62"/><path d="M120 10l26 7-26 8z" fill="#d9798f"/><path ${INK} d="M62 98V48h7v6h8v-6h7v18h16V30h9v7h7v-7h8v7h7v-7h9v36h16V48h7v6h8v-6h7v50zM110 98V80a10 10 0 0 1 20 0v18M120 30V10l26 7-26 8M40 98h160M116 50v8M124 50v8"/>`],
+  "Physique-chimie": ["#a9d3c4", "#dff0ea", `<path d="M84 46h72l-7 56H91z" fill="#bfe0ee"/><path d="M98 36l21-5 5 21-21 5z" fill="#fff"/><path d="M126 50l19 5-5 20-20-5z" fill="#fff"/><path ${INK} d="M80 22l10 80h60l10-80M84 46h12M126 46h30M98 36l21-5 5 21-21 5zM126 50l19 5-5 20-20-5zM186 40q-8 8 0 16t0 16M204 40q-8 8 0 16t0 16"/><path d="M48 52q12 16 0 24q-12-8 0-24z" fill="#7fb6cf"/><path ${INK} d="M48 52q14 18 0 26q-14-8 0-26z"/>`],
+};
+const deco = m => DECO[m] || ["#c9b6e4", "#ebe3f6", CARNET];
+const MATS = ["Maths", "Français", "Histoire", "Géographie", "Anglais", "Physique-chimie", "SVT", "Technologie", "Arts plastiques", "Musique", "EPS", "Autre"];
+let S = { hw: [], res: [], run: null, pin: "", pronote: "", draft: {} }, open = false, storeOk = true;
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { storeOk = false; }
+if (S.run && !LECONS.some(l => l.id === S.run.ch)) S.run = null;
+S.res = S.res.filter(r => LECONS.some(l => l.id === r.ch));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); storeOk = true; } catch { storeOk = false; } };
+let timer; const tell = t => { say.textContent = t; clearTimeout(timer); timer = setTimeout(() => say.textContent = "", 4000); };
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const midnight = t => { const d = new Date(t); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
+const dayGap = (a, b) => Math.round((midnight(b) - midnight(a)) / DAY);
+const jour = t => new Date(t).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
+const lecon = id => LECONS.find(l => l.id === id);
+const norm = (s, strict) => {
+  s = String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/[’`]/g, "'").replace(/\./g, ",").replace(/\s+/g, " ").trim().replace(/[,!?]+$/, "").replace(/^\+(?=\d)/, "").replace(/^\((-?\d+)\)$/, "$1");
+  if (/\d/.test(s)) s = s.replace(/ /g, "");
+  return strict ? s.normalize("NFC") : s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+};
+// Acquis = au moins 80 % du premier coup, deux fois, à deux jours d'écart ou plus.
+function etat(id, now = Date.now()) {
+  const r = S.res.filter(x => x.ch === id);
+  if (!r.length) return { k: "new", t: "À apprendre", d: "Pas encore commencé" };
+  const last = r[r.length - 1], n = `Dernier score : ${last.score}/${last.total}`;
+  if (last.score / last.total < SEUIL) return { k: "bad", t: "À retravailler", d: n };
+  let i = r.length - 1; while (i > 0 && r[i - 1].score / r[i - 1].total >= SEUIL) i--;
+  if (dayGap(r[i].t, last.t) >= 2) return dayGap(last.t, now) >= 14 ? { k: "again", t: "À rafraîchir", d: n } : { k: "ok", t: "Leçon acquise", d: n };
+  const wait = 2 - dayGap(r[i].t, now);
+  return wait > 0 ? { k: "wait", t: `À confirmer dans ${wait} jour${wait > 1 ? "s" : ""}`, d: n } : { k: "again", t: "À confirmer aujourd'hui", d: n };
+}
+const top_ = html => { app.innerHTML = html; scrollTo(0, 0); };
+
+function hwList(parent) {
+  const l = S.hw.map((h, i) => [h, i]).sort(([a], [b]) => !!a.done - !!b.done || a.due.localeCompare(b.due));
+  if (!l.length) return `<p>Rien de noté pour le moment. Regarde Pronote, puis ajoute ici chaque devoir à faire.</p>`;
+  const today = iso(new Date());
+  return `<ul id="hw">${l.map(([h, i]) => `<li><div><b>${esc(h.mat)}</b> ${esc(h.txt)}<br><span class="${!h.done && h.due < today ? "red" : "soft"}">Pour ${esc(jour(fromIso(h.due)))}${!h.done && h.due < today ? ", en retard" : ""}${h.ok ? ", vérifié par un parent" : h.done ? ", à faire vérifier" : ""}</span></div>
+  ${parent ? `<button data-a="ok" data-i="${i}" aria-pressed="${!!h.ok}" ${h.done ? "" : "disabled"}>${h.ok ? "Vérifié" : "Vérifier"}</button><button data-a="redo" data-i="${i}" ${h.done ? "" : "disabled"}>À refaire</button><button data-a="del" data-i="${i}">Supprimer</button>`
+  : `<button data-a="done" data-i="${i}" aria-pressed="${!!h.done}" ${h.ok ? "disabled" : ""}>${h.done ? "Fait" : "J'ai fini"}</button>`}</li>`).join("")}</ul>`;
+}
+function accueil() {
+  const ls = LECONS, d = S.draft;
+  top_(`<section class="band sun"><div class="row between"><h1>Mes leçons</h1><b>Classe de 5e</b></div>
+  ${S.run ? `<p class="row" style="margin-top:14px"><button class="go" data-a="resume">Reprendre « ${esc(lecon(S.run.ch)?.titre || "")} »</button></p>` : ""}
+  <div id="shelf">${ls.map(l => { const e = etat(l.id); return `<button class="book" style="--w:${deco(l.mat)[0]};--p:${deco(l.mat)[1]}" data-a="lesson" data-v="${l.id}"><svg viewBox="0 0 240 120" aria-hidden="true">${deco(l.mat)[2]}</svg><span class="tag">${esc(l.mat)}<b>${esc(l.titre)}</b></span><span class="st">${e.t}<small>${e.d}</small></span></button>`; }).join("")}</div></section>
+  <section class="band"><h2>Mes devoirs</h2>${hwList(false)}
+  <form id="addhw" class="form"><label>Matière<select id="hm">${MATS.map(m => `<option ${d.hm === m ? "selected" : ""}>${m}</option>`).join("")}</select></label><label style="grid-column:span 1">À faire<input id="ht" required maxlength="160" placeholder="Exercice 4 page 52" value="${esc(d.ht || "")}"></label><label>Pour le<input id="hd" type="date" required value="${esc(d.hd || iso(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 1)))}"></label><button class="go">Ajouter</button></form>
+  <div class="row">${S.pronote ? `<a class="btn" href="${esc(S.pronote)}" target="_blank" rel="noopener">Ouvrir Pronote</a>` : ""}<button data-a="parent">Espace parent</button></div>
+  ${storeOk ? "" : `<p class="red">Ce navigateur n'enregistre pas les progrès. Quitte la navigation privée.</p>`}</section>`);
+}
+function fiche(id) {
+  const l = lecon(id);
+  top_(`<section class="band sun"><div class="sheet"><p class="soft">${esc(l.mat)}, ${l.niv}</p><h2>${esc(l.titre)}</h2><p>Lis ces points, puis cache-les et essaie de les redire à voix haute.</p><ul class="lesson">${l.retenir.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="row"><button class="go" data-a="start" data-v="${id}">Je suis prête, commencer</button><button data-a="home">Retour</button></div></div></section>`);
+}
+function start(id) {
+  const l = lecon(id), ex = typeof l.exos === "function" ? l.exos() : l.exos;
+  const q = [...mix(l.qcm).map(([q, a, f, e]) => ({ q, a: [a], c: mix([a, ...f]), e })), ...mix(ex).map(([q, a, e]) => ({ q, a: [].concat(a), e }))];
+  S.run = { ch: id, q, order: q.map((_, i) => i), at: 0, first: {}, sec: 0, last: Date.now(), ans: null, txt: "" };
+  save(); seance();
+}
+function seance() {
+  const r = S.run, l = r && lecon(r.ch);
+  if (!l) { S.run = null; save(); return accueil(); }
+  r.last = Date.now();
+  if (r.at >= r.order.length) {
+    return top_(`<section class="band sun"><div class="sheet"><p class="soft">Dernière étape</p><p class="q">${esc(l.ouvert)}</p><p>Écris sans regarder la leçon. Ton parent pourra lire ta réponse.</p><label for="own">Avec mes mots</label><textarea id="own" rows="5" maxlength="1200">${esc(r.txt)}</textarea><p></p><button class="go" data-a="finish">Terminer</button></div></section>`);
+  }
+  const i = r.order[r.at], q = r.q[i], a = r.ans, retry = r.at >= r.q.length;
+  top_(`<section class="band sun"><div class="sheet"><div class="row between"><span>${retry ? "On reprend une question ratée" : `Question ${r.at + 1} sur ${r.q.length}`}</span><button data-a="home">Pause</button></div><div class="bar"><i style="width:${r.at / r.order.length * 100}%"></i></div><p class="q">${esc(q.q)}</p>
+  ${q.c ? `<div class="ch">${q.c.map((c, k) => `<button data-a="pick" data-i="${k}" ${a ? "disabled" : ""} class="${a ? (c === q.a[0] ? "y" : a.v === c ? "n" : "") : ""}">${esc(c)}</button>`).join("")}</div>`
+  : `<form id="typed"><label for="rep">Ma réponse</label><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" value="${a ? esc(a.v) : ""}" ${a ? "disabled" : ""}><p></p>${a ? "" : `<button class="go">Valider</button>`}</form>`}
+  <div id="fb" role="status">${a ? `<p><b class="${a.ok ? "good" : "red"}">${a.ok ? "C'est juste." : `Pas tout à fait. La bonne réponse : ${esc(q.a[0])}.`}</b><br>${esc(q.e)}</p><button class="go" data-a="next" id="nx">Continuer</button>` : ""}</div></div></section>`);
+  (document.getElementById("nx") || document.getElementById("rep"))?.focus({ preventScroll: true });
+}
+function answer(v) {
+  const r = S.run; if (!r || r.ans) return;
+  const i = r.order[r.at], q = r.q[i], st = lecon(r.ch).strict;
+  const ok = q.c ? v === q.a[0] : q.a.some(x => norm(x, st) === norm(v, st));
+  if (!(i in r.first)) r.first[i] = ok;
+  if (!ok) r.order.push(i);
+  r.sec += Math.min(120, (Date.now() - r.last) / 1000);
+  r.ans = { v, ok }; save(); seance();
+}
+function finish() {
+  const r = S.run, l = lecon(r.ch), total = r.q.length, score = r.q.filter((_, i) => r.first[i]).length;
+  S.res.push({ ch: r.ch, t: Date.now(), score, total, min: Math.max(1, Math.round(r.sec / 60)), miss: r.q.filter((_, i) => !r.first[i]).map(q => q.q), txt: r.txt.trim() });
+  S.run = null; save();
+  const e = etat(l.id), good = score / total >= SEUIL;
+  top_(`<section class="band sun"><div class="sheet"><h2>${esc(l.titre)}</h2><div class="note">${score}/${total}</div><p><b>${good ? (e.k === "ok" ? "Leçon acquise. Tu as réussi à plusieurs jours d'intervalle." : "Très bien. Refais ce cahier dans deux jours pour vérifier que c'est retenu.") : "Relis la leçon, puis recommence demain. Il faut au moins 8 sur 10."}</b></p><p>Le score compte seulement les réponses justes du premier coup.</p><h3>Pour vérifier ton explication</h3><p>${esc(l.attendu)}</p><div class="row"><button class="go" data-a="home">Retour à mes cahiers</button><button data-a="lesson" data-v="${l.id}">Relire la leçon</button></div></div></section>`);
+}
+function parent() {
+  if (!open) return top_(`<section class="band sun"><div class="sheet"><h2>Espace parent</h2><p>${S.pin ? "Entrez votre code à 4 chiffres." : "Choisissez un code à 4 chiffres. Il évite les curieux, mais ne protège pas comme un vrai mot de passe."}</p><form id="pinf"><label for="pin">Code</label><input id="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off"><p></p><div class="row"><button class="go">${S.pin ? "Ouvrir" : "Enregistrer ce code"}</button><button type="button" data-a="home">Retour</button></div></form>${S.pin ? `<p class="soft" style="margin-top:16px">Code oublié : effacez les données de ce site dans Chrome. Les progrès seront aussi effacés.</p>` : ""}</div></section>`);
+  const wk = S.res.filter(r => dayGap(r.t, Date.now()) < 7), mins = wk.reduce((a, r) => a + r.min, 0), late = S.hw.filter(h => !h.done && h.due < iso(new Date())).length;
+  const seen = LECONS.filter(l => S.res.some(r => r.ch === l.id));
+  top_(`<section class="band sun"><div class="row between"><h1>Espace parent</h1><button data-a="lock">Fermer</button></div><p style="font-size:20px;margin-top:12px"><b>${wk.length} séance${wk.length > 1 ? "s" : ""}</b> et <b>${mins} min</b> de travail sur 7 jours. <b class="${late ? "red" : ""}">${late} devoir${late > 1 ? "s" : ""} en retard.</b></p></section>
+  <section class="band"><h2>Leçons travaillées</h2>${seen.length ? seen.map(l => { const r = S.res.filter(x => x.ch === l.id), z = r[r.length - 1], e = etat(l.id); return `<div class="rep"><h3>${esc(l.mat)} : ${esc(l.titre)}</h3><p><b class="${e.k === "ok" ? "good" : e.k === "bad" ? "red" : ""}">${e.t}</b><br>Scores : ${r.slice(-6).map(x => `${x.score}/${x.total}`).join(", ")}. Dernière séance ${esc(jour(z.t))}, ${z.min} min.</p>${z.miss.length ? `<p>Ratées du premier coup :<br>${z.miss.map(esc).join("<br>")}</p>` : ""}<p>Son explication :</p>${z.txt ? `<q>${esc(z.txt)}</q>` : `<p class="red">Elle n'a rien écrit.</p>`}<p class="soft">On attend : ${esc(l.attendu)}</p></div>`; }).join("") : `<p>Aucune séance pour le moment. Les scores, les erreurs et ses explications s'afficheront ici.</p>`}
+  <p></p><button class="go" data-a="copy">Copier le bilan</button><textarea id="bilan" rows="8" readonly hidden aria-label="Bilan"></textarea></section>
+  <section class="band"><h2>Devoirs à vérifier</h2>${hwList(true)}</section>
+  <section class="band"><h2>Adresse Pronote</h2><form id="pron" class="form"><label>Adresse donnée par le collège<input id="pu" type="url" placeholder="https://" value="${esc(S.pronote)}"></label><button>Enregistrer</button></form></section>`);
+}
+function bilan() {
+  const o = [`Bilan du ${jour(Date.now())}, classe de 5e`];
+  for (const l of LECONS) { const r = S.res.filter(x => x.ch === l.id); if (!r.length) continue; const z = r[r.length - 1]; o.push(`\n${l.mat}, ${l.titre} : ${etat(l.id).t}\nScores : ${r.map(x => `${x.score}/${x.total}`).join(", ")}`); if (z.miss.length) o.push("Ratées : " + z.miss.join(" | ")); if (z.txt) o.push("Son explication : " + z.txt); }
+  const h = S.hw.filter(h => !h.done); if (h.length) o.push("\nDevoirs non faits : " + h.map(x => `${x.mat}, ${x.txt} (${x.due})`).join(" | "));
+  return o.join("\n");
+}
+const A = {
+  home() { open = false; accueil(); }, lesson(b) { fiche(b.dataset.v); }, start(b) { start(b.dataset.v); }, resume: seance,
+  pick(b) { const r = S.run; answer(r.q[r.order[r.at]].c[+b.dataset.i]); }, next() { S.run.at++; S.run.ans = null; save(); seance(); }, finish,
+  done(b) { const h = S.hw[+b.dataset.i]; h.done = h.done ? null : Date.now(); save(); const y = scrollY; accueil(); scrollTo(0, y); },
+  ok(b) { const h = S.hw[+b.dataset.i]; h.ok = h.ok ? null : Date.now(); keep(); }, redo(b) { const h = S.hw[+b.dataset.i]; h.ok = h.done = null; keep(); }, del(b) { S.hw.splice(+b.dataset.i, 1); keep(); },
+  parent, lock() { open = false; accueil(); },
+  async copy() { const t = bilan(), a = document.getElementById("bilan"); a.value = t; a.hidden = false; try { await navigator.clipboard.writeText(t); tell("Bilan copié."); } catch { a.focus(); a.select(); tell("Copiez le texte affiché."); } },
+};
+const keep = () => { save(); const y = scrollY; parent(); scrollTo(0, y); };
+app.addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b && !b.disabled) A[b.dataset.a](b); });
+app.addEventListener("input", e => { const t = e.target; if (t.id === "own" && S.run) { S.run.txt = t.value; save(); } if (["hm", "ht", "hd"].includes(t.id)) { S.draft[t.id] = t.value; save(); } });
+app.addEventListener("submit", e => {
+  e.preventDefault(); const v = id => document.getElementById(id).value.trim();
+  if (e.target.id === "typed") { if (v("rep")) answer(v("rep")); }
+  if (e.target.id === "addhw") { if (!v("ht") || !v("hd")) return; S.hw.push({ mat: v("hm"), txt: v("ht"), due: v("hd"), done: null, ok: null }); S.draft = {}; save(); const y = scrollY; accueil(); scrollTo(0, y); tell("Devoir ajouté."); }
+  if (e.target.id === "pinf") { if (!S.pin) { S.pin = v("pin"); save(); } else if (S.pin !== v("pin")) { document.getElementById("pin").value = ""; return tell("Code incorrect."); } open = true; parent(); }
+  if (e.target.id === "pron") { const u = v("pu"); if (u && !/^https:\/\//.test(u)) return tell("L'adresse doit commencer par https://"); S.pronote = u; save(); tell("Adresse enregistrée."); }
+});
+navigator.storage?.persist?.().catch(() => {});
+accueil();
+}
+</script>
+</body>
+</html>
