@@ -56,6 +56,10 @@ label{display:block;font-weight:700}
 #hw{list-style:none;margin:0;padding:0}#hw li{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 #hw li div{flex:1 1 220px;overflow-wrap:anywhere}#hw button{min-width:120px}
 .form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;align-items:end;margin:18px 0}
+a{color:var(--act)}
+.cir{display:block;width:100%;max-width:440px;margin:0 0 20px;font-size:14px}
+.scr{display:grid;gap:3px;justify-items:start;margin:0 0 22px;font-weight:700;color:#2f2742}.scr div{padding:8px 14px;border-radius:6px;background:#a9c6f2}
+.scr .ev{background:#f3d98f;border-radius:16px 16px 6px 6px}.scr .ct{background:#f2c08a}.scr .va{background:#f5b48f}.scr .st{background:#a8dcc6}.scr .lk{background:#cdb9ee}
 .rep{border-bottom:1px solid var(--line);padding:16px 0}.rep q{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
 #say:empty{display:none}#say{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:460px;background:var(--act);color:var(--onact);padding:12px 20px;border-radius:23px;z-index:5}
 </style>
@@ -77,6 +81,10 @@ const DECO = {
   "Français": ["#eab7c3", "#f8e4e8", `<path d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4z" fill="#fff"/><path ${INK} d="M40 40q40-14 80 4q40-18 80-4v58q-40-12-80 4q-40-16-80-4zM120 44v58M56 56q24-6 48 2M56 70q24-6 48 2M56 84q18-4 32 0"/><path d="M142 86q0-46 48-72q8 40-36 62z" fill="#d9798f"/><path ${INK} d="M142 86q0-46 48-72q8 40-36 62M136 94q14-34 42-62"/>`],
   "Histoire": ["#e8c99b", "#f7ecd9", `<path d="M62 98V52h22v14h16V34h40v32h16V52h22v46z" fill="#fff"/><path d="M110 98V80a10 10 0 0 1 20 0v18z" fill="#c99a62"/><path d="M120 10l26 7-26 8z" fill="#d9798f"/><path ${INK} d="M62 98V48h7v6h8v-6h7v18h16V30h9v7h7v-7h8v7h7v-7h9v36h16V48h7v6h8v-6h7v50zM110 98V80a10 10 0 0 1 20 0v18M120 30V10l26 7-26 8M40 98h160M116 50v8M124 50v8"/>`],
   "Physique-chimie": ["#a9d3c4", "#dff0ea", `<path d="M84 46h72l-7 56H91z" fill="#bfe0ee"/><path d="M98 36l21-5 5 21-21 5z" fill="#fff"/><path d="M126 50l19 5-5 20-20-5z" fill="#fff"/><path ${INK} d="M80 22l10 80h60l10-80M84 46h12M126 46h30M98 36l21-5 5 21-21 5zM126 50l19 5-5 20-20-5zM186 40q-8 8 0 16t0 16M204 40q-8 8 0 16t0 16"/><path d="M48 52q12 16 0 24q-12-8 0-24z" fill="#7fb6cf"/><path ${INK} d="M48 52q14 18 0 26q-14-8 0-26z"/>`],
+  "SVT": ["#b9d3a5", "#e7f0df", `<path d="M112 46q-40-6-46 34q-4 26 22 22q24-4 24-24z" fill="#eaa9b6"/><path d="M128 46q40-6 46 34q4 26-22 22q-24-4-24-24z" fill="#eaa9b6"/><path ${INK} d="M112 46q-40-6-46 34q-4 26 22 22q24-4 24-24zM128 46q40-6 46 34q4 26-22 22q-24-4-24-24zM120 12v42M120 54q-4 14-26 18M120 54q4 14 26 18M94 72l-10 12M94 72l2 14M146 72l10 12M146 72l-2 14"/><path ${INK} d="M196 30q10-8 20 0t18 0M200 44q8-6 16 0t14 0"/>`],
+  "Technologie": ["#b7bfd6", "#e6e9f3", `<path d="M42 26h84v56H42z" fill="#fff"/><path d="M52 36h26v18H52z" fill="#a9c3e6"/><path d="M84 36h32v18H84z" fill="#eab7c3"/><path d="M52 60h44v12H52z" fill="#e8c99b"/><path ${INK} d="M42 26h84v56H42zM30 96h108M84 82v14"/><path d="M160 50h34a5 5 0 0 1 5 5v34a5 5 0 0 1-5 5h-34z" fill="#cdbbe6"/><path ${INK} d="M160 40l8-10h26a5 5 0 0 1 5 5v54a5 5 0 0 1-5 5h-29a5 5 0 0 1-5-5zM172 32v12M180 32v12M188 32v12M170 62h20M170 74h20"/>`],
+  "Scratch": ["#a9c3e6", "#dfe9f6", `<path d="M56 18h84a5 5 0 0 1 5 5v15H56z" fill="#f0d48a"/><path d="M56 42h108v18H72v30h92v14H56z" fill="#e8b37a"/><path d="M76 64h88v22H76z" fill="#8fb4e6"/><path ${INK} d="M56 18h84a5 5 0 0 1 5 5v15H56zM56 42h108v18H72v30h92v14H56zM88 75h30M68 51h34M68 28h24"/><path ${INK} d="M182 46h30v30h-30z" stroke-dasharray="1 7"/><circle cx="212" cy="76" r="5" fill="#d9798f"/>`],
+  "Circuits": ["#a9d3c4", "#dff0ea", `<path d="M140 46h34l-17 26z" fill="#f0d48a"/><path ${INK} d="M68 56V24h89v22M157 72v28H68V74M50 56h36M58 74h20M140 46h34l-17 26zM140 72h34M184 50l12-10M196 40l-7 1M196 40l-1 7M188 64l12-10M200 54l-7 1M200 54l-1 7"/><path ${INK} d="M34 48h10M39 43v10M34 82h10"/>`],
 };
 const deco = m => DECO[m] || ["#c9b6e4", "#ebe3f6", CARNET];
 const MATS = ["Maths", "Français", "Histoire", "Géographie", "Anglais", "Physique-chimie", "SVT", "Technologie", "Arts plastiques", "Musique", "EPS", "Autre"];
@@ -92,6 +100,14 @@ const midnight = t => { const d = new Date(t); return new Date(d.getFullYear(), 
 const dayGap = (a, b) => Math.round((midnight(b) - midnight(a)) / DAY);
 const jour = t => new Date(t).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 const fromIso = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d).getTime(); };
+// Dessins dans les leçons et les questions : ["circuit", options] ou ["scratch", [[retrait, type, texte], …]].
+function dessin([type, o]) {
+  if (type === "scratch") return `<div class="scr">${o.map(([d, k, t]) => `<div class="${k}" style="margin-left:${d * 22}px">${esc(t)}</div>`).join("")}</div>`;
+  const [h, b] = o.pinv ? ["−", "+"] : ["+", "−"], L = o.pinv ? 74 : 62, C = o.pinv ? 62 : 74;
+  const del = `<g transform="translate(236 75)${o.cinv ? " rotate(180)" : ""}"><path d="M-14-13h28L0 13z"/><path d="M-14 13h28"/></g><path d="M258 70l13-9m-8 0h8v7M258 86l13-9m-8 0h8v7"/>`;
+  const dit = `Schéma : pile avec la borne ${h} en haut, interrupteur ${o.ouvert ? "ouvert" : "fermé"}, ${o.c === "M" ? "moteur" : "DEL dont la flèche pointe vers le " + (o.cinv ? "haut" : "bas")}.`;
+  return `<svg class="cir" viewBox="0 0 330 150" role="img" aria-label="${dit}"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M70 62V28h52M${o.ouvert ? "122 28l38-19" : "122 28h42"}M164 28h72v${o.c === "M" ? 29 : 34}M236 ${o.c === "M" ? 93 : 88}v34H70V74M50 ${L}h40"/><path d="M59 ${C}h22" stroke-width="6" stroke-linecap="butt"/>${o.c === "M" ? `<circle cx="236" cy="75" r="18"/>` : del}</g>${o.fleche ? `<path d="M92 20l14 8-14 8z" fill="var(--red)"/><text x="66" y="14" fill="var(--red)">courant</text>` : ""}<g fill="currentColor"><circle cx="122" cy="28" r="4"/><circle cx="164" cy="28" r="4"/><text x="34" y="60" text-anchor="middle" font-weight="700" font-size="18">${h}</text><text x="34" y="86" text-anchor="middle" font-weight="700" font-size="18">${b}</text><text x="4" y="104">pile</text><text x="143" y="50" text-anchor="middle">interrupteur ${o.ouvert ? "ouvert" : "fermé"}</text>${o.c === "M" ? `<text x="236" y="81" text-anchor="middle" font-weight="700" font-size="17">M</text><text x="262" y="80">moteur</text>` : `<text x="276" y="104" text-anchor="middle">DEL</text>`}</g></svg>`;
+}
 const lecon = id => LECONS.find(l => l.id === id);
 const norm = (s, strict) => {
   s = String(s).toLowerCase().replace(/[−–—]/g, "-").replace(/[’`]/g, "'").replace(/\./g, ",").replace(/\s+/g, " ").trim().replace(/[,!?]+$/, "").replace(/^\+(?=\d)/, "").replace(/^\((-?\d+)\)$/, "$1");
@@ -123,7 +139,7 @@ function accueil() {
   const ls = LECONS, d = S.draft;
   top_(`<section class="band sun"><div class="row between"><h1>Mes leçons</h1><b>Classe de 5e</b></div>
   ${S.run ? `<p class="row" style="margin-top:14px"><button class="go" data-a="resume">Reprendre « ${esc(lecon(S.run.ch)?.titre || "")} »</button></p>` : ""}
-  <div id="shelf">${ls.map(l => { const e = etat(l.id); return `<button class="book" style="--w:${deco(l.mat)[0]};--p:${deco(l.mat)[1]}" data-a="lesson" data-v="${l.id}"><svg viewBox="0 0 240 120" aria-hidden="true">${deco(l.mat)[2]}</svg><span class="tag">${esc(l.mat)}<b>${esc(l.titre)}</b></span><span class="st">${e.t}<small>${e.d}</small></span></button>`; }).join("")}</div></section>
+  <div id="shelf">${ls.map(l => { const e = etat(l.id); return `<button class="book" style="--w:${deco(l.dessin || l.mat)[0]};--p:${deco(l.dessin || l.mat)[1]}" data-a="lesson" data-v="${l.id}"><svg viewBox="0 0 240 120" aria-hidden="true">${deco(l.dessin || l.mat)[2]}</svg><span class="tag">${esc(l.mat)}<b>${esc(l.titre)}</b></span><span class="st">${e.t}<small>${e.d}</small></span></button>`; }).join("")}</div></section>
   <section class="band"><h2>Mes devoirs</h2>${hwList(false)}
   <form id="addhw" class="form"><label>Matière<select id="hm">${MATS.map(m => `<option ${d.hm === m ? "selected" : ""}>${m}</option>`).join("")}</select></label><label style="grid-column:span 1">À faire<input id="ht" required maxlength="160" placeholder="Exercice 4 page 52" value="${esc(d.ht || "")}"></label><label>Pour le<input id="hd" type="date" required value="${esc(d.hd || iso(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 1)))}"></label><button class="go">Ajouter</button></form>
   <div class="row">${S.pronote ? `<a class="btn" href="${esc(S.pronote)}" target="_blank" rel="noopener">Ouvrir Pronote</a>` : ""}<button data-a="parent">Espace parent</button></div>
@@ -131,11 +147,11 @@ function accueil() {
 }
 function fiche(id) {
   const l = lecon(id);
-  top_(`<section class="band sun"><div class="sheet"><p class="soft">${esc(l.mat)}, ${l.niv}</p><h2>${esc(l.titre)}</h2><p>Lis ces points, puis cache-les et essaie de les redire à voix haute.</p><ul class="lesson">${l.retenir.map(x => `<li>${esc(x)}</li>`).join("")}</ul><div class="row"><button class="go" data-a="start" data-v="${id}">Je suis prête, commencer</button><button data-a="home">Retour</button></div></div></section>`);
+  top_(`<section class="band sun"><div class="sheet"><p class="soft">${esc(l.mat)}, ${l.niv}</p><h2>${esc(l.titre)}</h2><p>Lis ces points, puis cache-les et essaie de les redire à voix haute.</p><ul class="lesson">${l.retenir.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${l.schema ? dessin(l.schema) : ""}${l.liens ? `<h3>Exercices donnés par le collège</h3><ul class="lesson">${l.liens.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("")}</ul>` : ""}<div class="row"><button class="go" data-a="start" data-v="${id}">Je suis prête, commencer</button><button data-a="home">Retour</button></div></div></section>`);
 }
 function start(id) {
   const l = lecon(id), ex = typeof l.exos === "function" ? l.exos() : l.exos;
-  const q = [...mix(l.qcm).map(([q, a, f, e]) => ({ q, a: [a], c: mix([a, ...f]), e })), ...mix(ex).map(([q, a, e]) => ({ q, a: [].concat(a), e }))];
+  const q = [...mix(l.qcm).map(([q, a, f, e, i]) => ({ q, a: [a], c: mix([a, ...f]), e, i })), ...mix(ex).map(([q, a, e, i]) => ({ q, a: [].concat(a), e, i }))];
   S.run = { ch: id, q, order: q.map((_, i) => i), at: 0, first: {}, sec: 0, last: Date.now(), ans: null, txt: "" };
   save(); seance();
 }
@@ -147,7 +163,7 @@ function seance() {
     return top_(`<section class="band sun"><div class="sheet"><p class="soft">Dernière étape</p><p class="q">${esc(l.ouvert)}</p><p>Écris sans regarder la leçon. Ton parent pourra lire ta réponse.</p><label for="own">Avec mes mots</label><textarea id="own" rows="5" maxlength="1200">${esc(r.txt)}</textarea><p></p><button class="go" data-a="finish">Terminer</button></div></section>`);
   }
   const i = r.order[r.at], q = r.q[i], a = r.ans, retry = r.at >= r.q.length;
-  top_(`<section class="band sun"><div class="sheet"><div class="row between"><span>${retry ? "On reprend une question ratée" : `Question ${r.at + 1} sur ${r.q.length}`}</span><button data-a="home">Pause</button></div><div class="bar"><i style="width:${r.at / r.order.length * 100}%"></i></div><p class="q">${esc(q.q)}</p>
+  top_(`<section class="band sun"><div class="sheet"><div class="row between"><span>${retry ? "On reprend une question ratée" : `Question ${r.at + 1} sur ${r.q.length}`}</span><button data-a="home">Pause</button></div><div class="bar"><i style="width:${r.at / r.order.length * 100}%"></i></div><p class="q">${esc(q.q)}</p>${q.i ? dessin(q.i) : ""}
   ${q.c ? `<div class="ch">${q.c.map((c, k) => `<button data-a="pick" data-i="${k}" ${a ? "disabled" : ""} class="${a ? (c === q.a[0] ? "y" : a.v === c ? "n" : "") : ""}">${esc(c)}</button>`).join("")}</div>`
   : `<form id="typed"><label for="rep">Ma réponse</label><input id="rep" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" value="${a ? esc(a.v) : ""}" ${a ? "disabled" : ""}><p></p>${a ? "" : `<button class="go">Valider</button>`}</form>`}
   <div id="fb" role="status">${a ? `<p><b class="${a.ok ? "good" : "red"}">${a.ok ? "C'est juste." : `Pas tout à fait. La bonne réponse : ${esc(q.a[0])}.`}</b><br>${esc(q.e)}</p><button class="go" data-a="next" id="nx">Continuer</button>` : ""}</div></div></section>`);

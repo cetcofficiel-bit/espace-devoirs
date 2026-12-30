@@ -1,10 +1,133 @@
 // Une leçon = un objet. Champs :
 // id (ne jamais changer), niv, mat, titre, retenir[], qcm[[question, bonne, fausses[], explication]],
 // exos[[consigne, réponse ou [réponses acceptées], explication]] ou exos(): même format, tiré au hasard,
+// facultatif : schema et dernier élément d'une question = dessin (voir dessin() dans index.html), liens[[nom, adresse]], dessin: clé de l'image de la carte,
 // strict: true si les accents comptent, ouvert: question à expliquer avec ses mots, attendu: ce qu'on doit y trouver.
 const alea = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const signe = n => n < 0 ? `(−${-n})` : `${n}`;
 const LECONS = [
+  {
+    id: "5-pc-circuits", niv: "5e", mat: "Physique-chimie", dessin: "Circuits", titre: "Les circuits en boucle simple",
+    schema: ["circuit", { c: "DEL", fleche: true }],
+    retenir: [
+      "Le sens de rotation d'un moteur dépend du sens de branchement de la pile.",
+      "Pour inverser la rotation, on permute les deux bornes de la pile, ou celles du moteur. Le courant a donc un sens précis.",
+      "Une DEL (diode électroluminescente) ne laisse circuler le courant que dans un seul sens : celui de la flèche de son symbole.",
+      "Branchée dans le sens passant, la DEL s'allume : elle laisse circuler le courant.",
+      "Branchée dans le sens bloquant, la DEL reste éteinte : elle ne laisse pas circuler le courant.",
+      "Par convention, en dehors du générateur, le courant circule de la borne + vers la borne −.",
+    ],
+    qcm: [
+      ["Regarde ce circuit. La DEL est-elle allumée ?", "Oui, elle est dans le sens passant", ["Non, elle est dans le sens bloquant", "Non, l'interrupteur est ouvert", "Non, il manque une borne à la pile"], "Le courant part de la borne + et arrive dans le sens de la flèche de la DEL : elle s'allume.", ["circuit", { c: "DEL" }]],
+      ["Et dans ce circuit, la DEL est-elle allumée ?", "Non, elle est dans le sens bloquant", ["Oui, elle est dans le sens passant", "Non, l'interrupteur est ouvert", "Oui, mais elle éclaire moins"], "Le courant arrive à l'opposé de la flèche du symbole : la DEL le bloque.", ["circuit", { c: "DEL", cinv: true }]],
+      ["Pourquoi cette DEL est-elle éteinte ?", "L'interrupteur est ouvert", ["La DEL est dans le sens bloquant", "La pile est branchée à l'envers", "Une DEL ne s'allume jamais avec une pile"], "La DEL est bien placée, mais le circuit n'est pas fermé : le courant ne circule pas.", ["circuit", { c: "DEL", ouvert: true }]],
+      ["On inverse les deux bornes de la pile. Que fait le moteur ?", "Il tourne dans l'autre sens", ["Il s'arrête", "Il tourne plus vite", "Rien ne change"], "Le sens de rotation dépend du sens du courant, donc du branchement de la pile.", ["circuit", { c: "M" }]],
+      ["En dehors de la pile, dans quel sens circule le courant ?", "De la borne + vers la borne −", ["De la borne − vers la borne +", "Dans les deux sens à la fois", "Cela dépend de l'interrupteur"], "C'est une convention : du + vers le −, à l'extérieur du générateur."],
+      ["Que veut dire DEL ?", "Diode électroluminescente", ["Diode électrique lente", "Détecteur électrique de lumière", "Double éclairage lumineux"], "Électroluminescente : qui produit de la lumière grâce à l'électricité."],
+    ],
+    exos: [
+      ["Ici, la pile et la DEL sont toutes les deux inversées. La DEL est-elle allumée ? Réponds par oui ou non.", ["oui", "oui elle est allumée"], "La borne + est en bas. Le courant remonte donc dans la DEL, dans le sens de sa flèche.", ["circuit", { c: "DEL", cinv: true, pinv: true }]],
+      ["Complète : une DEL laisse circuler le courant dans le sens de la … de son symbole.", ["flèche", "la flèche"], "La flèche du symbole montre le sens passant."],
+      ["La DEL est éteinte alors que l'interrupteur est fermé et la pile neuve. Elle est branchée dans le sens…", ["bloquant", "sens bloquant", "le sens bloquant"], "Dans le sens bloquant, le courant ne circule pas."],
+      ["En dehors de la pile, de quelle borne part le courant ? Écris + ou −.", ["+", "plus", "borne +", "la borne +", "la +", "le +"], "Le courant va de la borne + vers la borne −."],
+    ],
+    ouvert: "Comment peux-tu faire tourner un moteur dans un sens, puis dans l'autre ? Explique aussi pourquoi ça marche.",
+    attendu: "On inverse les deux bornes de la pile (ou celles du moteur). Le courant circule alors dans l'autre sens, donc le moteur aussi.",
+  },
+  {
+    id: "5-svt-dioxygene", niv: "5e", mat: "SVT", titre: "Comment l'organisme s'approvisionne en dioxygène",
+    retenir: [
+      "L'air entre par le nez ou la bouche. Il passe par la trachée, les bronches, les bronchioles, puis arrive dans les alvéoles pulmonaires.",
+      "À l'inspiration, le diaphragme se contracte et s'abaisse : les poumons se remplissent d'air.",
+      "Dans les alvéoles, le dioxygène de l'air passe dans le sang. Le dioxyde de carbone fait le trajet inverse.",
+      "Cet échange est efficace : les alvéoles ont une très grande surface, une paroi très fine et beaucoup de petits vaisseaux sanguins.",
+      "Le sang transporte ensuite le dioxygène jusqu'à tous les organes.",
+      "L'air expiré contient moins de dioxygène et plus de dioxyde de carbone que l'air inspiré.",
+    ],
+    qcm: [
+      ["Dans quel ordre l'air circule-t-il ?", "Trachée, bronches, bronchioles, alvéoles", ["Bronches, trachée, alvéoles, bronchioles", "Alvéoles, bronchioles, bronches, trachée", "Trachée, alvéoles, bronches, bronchioles"], "Les conduits sont de plus en plus fins, jusqu'aux alvéoles."],
+      ["Où le dioxygène passe-t-il dans le sang ?", "Dans les alvéoles pulmonaires", ["Dans la trachée", "Dans le nez", "Dans l'estomac"], "Seules les alvéoles ont une paroi assez fine, en contact avec le sang."],
+      ["Comparé à l'air inspiré, l'air expiré contient…", "moins de dioxygène et plus de dioxyde de carbone", ["plus de dioxygène et moins de dioxyde de carbone", "exactement les mêmes gaz en même quantité", "seulement du dioxyde de carbone"], "Une partie du dioxygène est passée dans le sang. Il en reste quand même dans l'air expiré."],
+      ["Pourquoi les échanges sont-ils efficaces dans les alvéoles ?", "Grande surface, paroi fine et beaucoup de vaisseaux", ["Paroi épaisse et solide", "Petite surface bien protégée", "L'air y reste enfermé longtemps"], "Dépliées, toutes les alvéoles couvriraient à peu près la surface d'une grande salle."],
+      ["Quel muscle s'abaisse quand on inspire ?", "Le diaphragme", ["Le biceps", "Le cœur", "La trachée"], "Le diaphragme est sous les poumons. En s'abaissant, il agrandit la cage thoracique."],
+      ["Qu'est-ce qui transporte le dioxygène jusqu'aux muscles ?", "Le sang", ["L'air", "Les nerfs", "Les bronches"], "Le sang relie les poumons à tous les organes."],
+    ],
+    exos: [
+      ["Comment s'appellent les minuscules sacs au bout des bronchioles ?", ["alvéoles", "les alvéoles", "alvéole", "alvéoles pulmonaires", "les alvéoles pulmonaires"], "Les alvéoles pulmonaires, là où se font les échanges avec le sang."],
+      ["Comment s'appelle le gros conduit qui relie la gorge aux deux bronches ?", ["trachée", "la trachée"], "La trachée se divise ensuite en deux bronches, une par poumon."],
+      ["Quel gaz passe du sang vers l'air des alvéoles ?", ["dioxyde de carbone", "le dioxyde de carbone", "CO2", "gaz carbonique", "le gaz carbonique"], "Le dioxyde de carbone, qu'on rejette en expirant."],
+      ["L'air inspiré contient environ 21 % de dioxygène, l'air expiré environ 16 %. Quelle est la différence, en % ?", ["5", "5%"], "21 − 16 = 5. Cette part du dioxygène est passée dans le sang."],
+    ],
+    ouvert: "Raconte le voyage du dioxygène, de l'air jusqu'à un muscle.",
+    attendu: "Nez ou bouche, trachée, bronches, bronchioles, alvéoles, passage dans le sang, puis transport par le sang jusqu'au muscle.",
+  },
+  {
+    id: "5-techno-stockage", niv: "5e", mat: "Technologie", titre: "Optimiser l'espace de stockage",
+    retenir: [
+      "La taille d'un fichier se mesure en octets (o). Un octet vaut 8 bits.",
+      "1 ko = 1 000 o, 1 Mo = 1 000 ko, 1 Go = 1 000 Mo, 1 To = 1 000 Go. Certains cours utilisent 1 024 : suis celui de ton prof.",
+      "Du plus petit au plus grand : o, ko, Mo, Go, To.",
+      "Souvent, un texte pèse quelques ko, une photo quelques Mo et un film un ou plusieurs Go.",
+      "Pour comparer deux fichiers, on les met d'abord dans la même unité.",
+      "Pour gagner de la place : supprimer l'inutile, compresser les fichiers, réduire la qualité des images et des vidéos.",
+    ],
+    liens: [
+      ["Exercice 1 : Octet ? Kilooctets ?", "https://learningapps.org/view6004440"],
+      ["Exercice 2 : classer les tailles", "https://learningapps.org/view6004789"],
+      ["Exercice 3 : classer, niveau 2", "https://learningapps.org/view672563"],
+      ["Exercice 4 : classer, niveau 3", "https://learningapps.org/view1178600"],
+    ],
+    qcm: [
+      ["Combien y a-t-il d'octets dans 1 ko ?", "1 000", ["10", "100", "1 000 000"], "Kilo veut dire mille, comme dans kilomètre."],
+      ["Quelle est la plus grande de ces tailles ?", "1 Go", ["1 Mo", "1 ko", "1 o"], "1 Go = 1 000 Mo."],
+      ["Quel est l'ordre du plus petit au plus grand ?", "ko, Mo, Go, To", ["Mo, ko, Go, To", "ko, Go, Mo, To", "To, Go, Mo, ko"], "Kilo, méga, giga, téra : on multiplie par 1 000 à chaque fois."],
+      ["Quel fichier pèse en général le plus lourd ?", "Un film en haute définition", ["Une page de texte", "Une photo", "Une chanson"], "Une vidéo, c'est des milliers d'images avec du son."],
+      ["Quel est le plus gros fichier ?", "2 Mo", ["900 ko", "1 500 ko", "50 000 o"], "2 Mo = 2 000 ko, donc plus que 1 500 ko."],
+      ["Comment réduire la place d'un fichier sans le supprimer ?", "Le compresser", ["Le renommer", "Le mettre sur le bureau", "L'ouvrir moins souvent"], "La compression, comme un fichier .zip, réduit la taille."],
+    ],
+    exos() {
+      const a = alea(2, 9), b = alea(2, 9), c = alea(2, 9), n = [2, 4, 5][alea(0, 2)];
+      return [
+        [`Convertis : ${a} Go = … Mo`, [`${a * 1000}`, `${a * 1000}Mo`, `${a * 1024}`, `${a * 1024}Mo`], `1 Go = 1 000 Mo, donc ${a} × 1 000 = ${a * 1000}.`],
+        [`Convertis : ${b} ko = … o`, [`${b * 1000}`, `${b * 1000}o`, `${b * 1024}`, `${b * 1024}o`], `1 ko = 1 000 o, donc ${b} × 1 000 = ${b * 1000}.`],
+        [`Convertis : ${c}000 Mo = … Go`, [`${c}`, `${c}Go`], `On divise par 1 000 : ${c}000 ÷ 1 000 = ${c}.`],
+        [`Une photo pèse ${n} Mo. Combien de photos tiennent dans 1 Go (1 000 Mo) ?`, [`${1000 / n}`, `${1000 / n} photos`], `1 000 ÷ ${n} = ${1000 / n}.`],
+      ];
+    },
+    ouvert: "Ta tablette est presque pleine. Que fais-tu pour gagner de la place ? Donne deux solutions et explique-les.",
+    attendu: "Par exemple : supprimer les vidéos inutiles, car ce sont les fichiers les plus lourds, compresser, réduire la qualité, ou déplacer des fichiers sur une clé USB.",
+  },
+  {
+    id: "5-maths-scratch", niv: "5e", mat: "Maths", dessin: "Scratch", titre: "Programmer avec Scratch",
+    schema: ["scratch", [[0, "ev", "quand le drapeau vert est cliqué"], [0, "st", "stylo en position d'écriture"], [0, "ct", "répéter 4 fois"], [1, "mv", "avancer de 50 pas"], [1, "mv", "tourner de 90 degrés"]]],
+    retenir: [
+      "Un programme est une suite d'instructions exécutées dans l'ordre, de haut en bas.",
+      "Il démarre avec un événement, souvent « quand le drapeau vert est cliqué ».",
+      "La boucle « répéter 4 fois » recommence 4 fois les blocs placés à l'intérieur.",
+      "Le bloc « si … alors » exécute ses instructions seulement si la condition est vraie.",
+      "Une variable garde une valeur en mémoire, par exemple un score, et cette valeur peut changer.",
+      "Pour tracer un polygone régulier, le lutin tourne à chaque sommet de 360 ÷ nombre de côtés. Pour un carré : 360 ÷ 4 = 90 degrés.",
+    ],
+    qcm: [
+      ["Quelle figure ce programme trace-t-il ?", "Un carré", ["Un triangle", "Un cercle", "Une ligne droite"], "4 côtés de même longueur et 4 angles de 90 degrés.", ["scratch", [[0, "st", "stylo en position d'écriture"], [0, "ct", "répéter 4 fois"], [1, "mv", "avancer de 50 pas"], [1, "mv", "tourner de 90 degrés"]]]],
+      ["De combien de pas le lutin avance-t-il en tout ?", "60", ["10", "16", "6"], "6 fois 10 pas : 6 × 10 = 60.", ["scratch", [[0, "ct", "répéter 6 fois"], [1, "mv", "avancer de 10 pas"]]]],
+      ["Combien vaut score à la fin ?", "10", ["2", "5", "7"], "On part de 0 et on ajoute 2, cinq fois : 5 × 2 = 10.", ["scratch", [[0, "va", "mettre score à 0"], [0, "ct", "répéter 5 fois"], [1, "va", "ajouter 2 à score"]]]],
+      ["Que se passe-t-il si âge vaut 10 ?", "Le lutin ne dit rien", ["Le lutin dit « Entre ! »", "Le programme efface âge", "Le lutin dit « 12 »"], "10 n'est pas plus grand que 12 : la condition est fausse, donc le bloc est ignoré.", ["scratch", [[0, "ct", "si âge > 12 alors"], [1, "lk", "dire « Entre ! »"]]]],
+      ["À quoi sert une boucle ?", "À répéter des instructions sans les réécrire", ["À arrêter le programme", "À changer de costume", "À choisir une couleur"], "Elle rend le programme plus court et plus facile à modifier."],
+      ["Quel bloc faut-il pour que le lutin laisse une trace ?", "Stylo en position d'écriture", ["Avancer de 10 pas", "Répéter 10 fois", "Dire bonjour"], "Sans le stylo, le lutin se déplace mais ne dessine rien."],
+    ],
+    exos() {
+      const r = alea(3, 9), p = alea(2, 9) * 10, d = alea(1, 9), k = alea(3, 6), m = alea(2, 5), [n, nom] = [[3, "triangle équilatéral"], [5, "pentagone régulier"], [6, "hexagone régulier"], [8, "octogone régulier"]][alea(0, 3)], c = alea(3, 12) * 10;
+      return [
+        ["De combien de pas le lutin avance-t-il en tout ?", [`${r * p}`, `${r * p} pas`], `${r} × ${p} = ${r * p}.`, ["scratch", [[0, "ct", `répéter ${r} fois`], [1, "mv", `avancer de ${p} pas`]]]],
+        ["Combien vaut score à la fin ?", `${d + k * m}`, `${d} + ${k} × ${m} = ${d + k * m}.`, ["scratch", [[0, "va", `mettre score à ${d}`], [0, "ct", `répéter ${k} fois`], [1, "va", `ajouter ${m} à score`]]]],
+        [`De combien de degrés faut-il tourner à chaque sommet pour tracer un ${nom} (${n} côtés) ?`, [`${360 / n}`, `${360 / n}°`, `${360 / n} degrés`], `360 ÷ ${n} = ${360 / n}.`],
+        [`Le lutin trace un carré de ${c} pas de côté. Quel est son périmètre, en pas ?`, [`${4 * c}`, `${4 * c} pas`], `4 × ${c} = ${4 * c}.`],
+      ];
+    },
+    ouvert: "Écris les étapes d'un programme qui trace un triangle équilatéral, et explique l'angle que tu choisis.",
+    attendu: "Stylo en position d'écriture, répéter 3 fois : avancer, tourner de 120 degrés. L'angle vient de 360 ÷ 3 = 120.",
+  },
   {
     id: "5-maths-relatifs", niv: "5e", mat: "Maths", titre: "Les nombres relatifs",
     retenir: [
